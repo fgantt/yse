@@ -15,12 +15,12 @@ The user chose a dual route after the S47 council on routes to parity (`docs/nnu
 Standing rule behind them: where a community standard exists (USI, `nn.bin`, SFEN, KIF/CSA, book and training-data
 formats), adopt it with our own code; a custom format needs a measured reason and an export to the standard.
 
-| Goal | Status (2026-11-26) |
+| Goal | Status (2026-11-29) |
 |---|---|
 | 1 | low bar met 2026-11-26: s48h4 (h4 e48; ours + Hao + ~4.9B Suisho5) passed the gate vs a1, +54 ± 44, and is the default network (69f04c7). High bar open: −55 to −92 vs Suisho5 in YaneuraOu at 100k. In our engine even Suisho5's network is only +102 ± 37 over a1 at 100k nodes (PLAN_S48 ceiling check), so most further strength in our engine must come from search |
 | 2 | done for YaneuraOu: it loads our `nn.bin` and searches normally |
 | 3, 4 | done and on main (69f04c7): `NNUEFile` takes an `nn.bin`, converted on load to our incremental accumulator, exact against the diagnostic, ~95% of a1's speed; `NNUEScale` option. Licence check per third-party network still needed |
-| 5 | not started; design in PLAN_S46 §4 and PLAN_S47 §9 |
+| 5 | on hold (2026-11-29) for research before planning: gap with the same network measured (PLAN_S48, ~3 doublings search + ~2 speed); plan r2 and its council in PLAN_S49 §5-§6; **handoff and research list in PLAN_S49 §7**. Earlier designs: PLAN_S46 §4, PLAN_S47 §9 |
 | 6 | not started |
 
 ## The three projects

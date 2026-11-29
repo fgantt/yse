@@ -181,3 +181,51 @@ Opus is more optimistic about S than Sol; the existing SIMD (Sol's point, checke
    machines, whole games at 4 threads; then the gate (PC 4-7 h, user's OK). Stop the track if the projected total
    is under 1.2x.
 4. **C1 in parallel:** the core in mimic-lean mode first, rule tests, then the design of PLAN_S46 §4.
+
+## 7. Handoff (2026-11-29): research before r3, on hold
+
+**Status.** Paused by the user on 2026-11-29: the odds in §5 (S +30 to +80; C ~20% to beat lean by 40) are too
+small for the goal (approach YaneuraOu + Suisho5; 8 of 10 against a1-strength opponents). More research and planning
+come before any coding. Nothing is running; the PC and the Mac are idle. Steps 1-4 of §6 are **not** started and
+should not start without a fresh go-ahead. The user is working on the public GitHub site in the meantime.
+
+**User decisions (2026-11-29):**
+- MIT and other permissively licensed engines (e.g. Caissa, Patricia): **study for ideas only, no adopting code**,
+  the same rule as for YaneuraOu.
+- Paid compute: "depends on cost, but probably not. This is just a hobby project for now." Plan around the PC and
+  the Mac.
+
+**Why r2 is underwhelming.** Our own untuned design, two PC nights of tuning, judged against a search tuned for
+months: a bet for a small, uncertain gain. The gap is ~5 doublings (~3 search at equal nodes, ~2 speed; §1.1).
+We know its size, not its composition.
+
+**Research to do first (no match time unless noted):**
+
+1. **Where the 3 search doublings go.** Black-box comparison, same network (s48h4) in both engines, same positions:
+   depth reached at equal nodes, time to the right move on a set of positions where we miss (user games, judged by
+   Suisho5 at 30 s), our own tree statistics (first-move cut rate, effective branching factor, quiescence share,
+   re-search rate, extension share). ~1 h of Mac. Past levers all came from measuring first (root LMR +73, delta
+   pruning +101, hash size +202).
+2. **Field study, ideas only.** Permissively licensed chess engines (Caissa MIT C++, reported ~3,600 CCRL; Patricia
+   MIT C++), checked on GitHub 2026-11-28; most others are GPL, and Viridithas is now AGPL. Public test histories
+   (OpenBench instances, fishtest) for the worth of each search feature. Same rule as YaneuraOu: no code, no constants.
+3. **Shogi write-ups.** World Computer Shogi Championship appeal documents, YaneuraOu's blog (ideas only, no GPL
+   source), dlshogi and Apery papers: which chess search ideas carry over, especially for drops, checks and
+   interpositions.
+4. **Speed.** Move generation + SEE are ~40% of our time (§1.3, one position; see §5 corrections). Survey publicly
+   described shogi board layouts and reported speeds (Sekirei, Rust MIT/Apache with NOTICE; others). Settle the PC
+   370k vs Mac 551k nodes/s question (§5).
+5. **Tuning compute on our own machines.** Games per SPSA phase needed; PC throughput at the needed time control;
+   whether the PC alone can tune a whole search, as YaneuraOu's V9 did with far more games.
+
+**Output.** A research report with 2-3 ranked routes, each with mechanism, evidence, expected Elo and odds, cost in
+Mac and PC hours; then a direction council (Opus, Sol, Gemini; Gemini's Cursor limit resets 2026-12-11), then
+the user's choice. Keep r2 (§6) as the fallback.
+
+**Where things are.**
+- Gap measurement: PLAN_S48 "Search gap with the same network"; PC results `matches/s48/search/pc/`.
+- Profile: `matches/s49/profile/` (sample.txt, cat.awk: counts every thread; see §5).
+- Council brief: `matches/s49/council_plan_1128.md`.
+- Game analyses: `matches/user_games/2026-11-27_*` (move 83 replay tools: `matches/s48/tools/replay.py`,
+  `fresh_repeat.py`).
+- Earlier rewrite designs: PLAN_S46 §4-§9; PLAN_S47 on branch `s47-core` (§9 milestones, §10 routes to parity).
