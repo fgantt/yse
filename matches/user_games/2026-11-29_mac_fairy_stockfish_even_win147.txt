@@ -1,0 +1,16 @@
+Mac GUI game, 2026-11-29 14:32Z. Yggdrasil (Black, engines/usi-engine-stable = 69f04c7 build (same binary UUID,
+codesign identifier differs), s48h4, USI_Threads 16, hash 256) vs Fairy-Stockfish 181026 LB (White). 60 min + 10 s
+byoyomi. 1-0 by mate at move 147 (1g1f).
+Files: ../s48/fsf1129/ (game.moves, record.kif, gui_full.log, judge.jsonl). Judge: Suisho5 on the Mac, 10 threads, 3 s.
+
+Opponent settings: the GUI sent Fairy-Stockfish NO options (log lines 94-110: usi, isready only). Its defaults are
+Threads 1, USI_Hash 16, EvalFile <empty> (checked with a copy of its binary): classical evaluation, not its shogi
+NNUE (shogi-878ca61334a7.nnue sits in its folder). So this was 16 threads + NNUE against 1 thread classical: not a
+test of Fairy-Stockfish at strength. For a fair game set EvalFile=shogi-878ca61334a7.nnue, Threads, USI_Hash.
+
+- Ahead from the start and never behind: +206 at move 11 (after the bishop trade), +390 by 15, +440 at 31,
+  +800 at 45, +1000 at 53, +1500 at 71, +2000 at 77, mate found by move 119.
+- Our moves = Suisho5's best (or within 20) on most moves through 59. Largest slip before a won position:
+  61 6f7g (-155, best 6f5g) at +1266. Later losses of 100-150 (97, 103, 115) are at +4000 and up.
+- Fairy-Stockfish's errors are steady from move 22 on (P*2d -53, 34 5c5d -92, 72 3e3f -229, 90 4d5c -288).
+- Clock: we used 40-110 s per move early; 53:21 in total against its 63:05.
