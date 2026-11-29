@@ -1,0 +1,49 @@
+2026-11-29 Mac GUI game: Yggdrasil (Black) vs Fairy-Stockfish 181026 LB with its NNUE (White). Even, 60 min + 10 s byoyomi.
+Result: loss, mated at move 124. GUI game id 5cef4448.
+Files: ../s48/fsf1129b/ (game.moves, record.kif, gui_full.log, engines_think.txt, judge*.jsonl, loss_table.txt,
+ourthink.txt, yo_ournet.jsonl). Judge: Suisho5 on the Mac, 10 threads, 3 s for every move, 30 s for our moves 35-79.
+
+Settings (GUI log lines 647-704). Both engines had the same settings this time:
+- Ours: engines/usi-engine-stable (= the 69f04c7 build, s48h4), USI_Threads 16, USI_Hash 256, MoveOverhead 100.
+- Fairy-Stockfish: Threads 16, USI_Hash 256, EvalFile shogi-878ca61334a7.nnue.
+- Speed was about the same: ours 5.4-6.5M nps, FS 6.0-8.5M nps. Depth was not: ours 17-25, FS 25-36 (and seldepth
+  41-53 vs 47-62). FS reached about 8 more plies on similar node counts.
+- Clock: ours used 46-170 s per move early, FS 20-580 s. At the end ours had 157 s left and FS had 107 s.
+
+Course of the game (Suisho5, scores for us):
+- Moves 1-34 even (-50 to +60). Small losses: 5 8h7g (-49), 19 3h3g (-84 at 3 s).
+- 37-41 we were ahead: +111, +128, +151 (30 s).
+- 43-53 even, then slowly worse: +44 at 43, +18 after 45 2e2d (-37), -2 after 51 (-24), -95 at 53.
+- 55-67 the attack on the 2nd and 3rd files lost ground move by move: -136, -114, -160, -208, -204, -200, -325
+  (30 s). The losses per move were 20-75; no single move lost much.
+- 73 2b4d+ -201 (best 3d3c+), 77 G*4c -171 (best 4d3d), 79 4c5c -131 (best 4d3e/4d2f). After 79 we were -1133.
+- Later blunders came in a lost position: 97 4i5i -340, 101 N*7g -262, 105 5i6h -708.
+- FS errors: 26 6a6b (-57), 74 4e5g (-128 at 3 s; best 4e5g+), 102 B*3i (-127).
+
+What our engine thought: it rated the game as level or better until move 79, while Suisho5 had it lost.
+  move    ours (game)   Suisho5 30 s   FS (game, for us)
+  53      +167          -95            -59 (move 52)
+  55      +139          -136           -105 (56)
+  67      +72           -325           -129 (68)
+  73      +166          -656           -185 (74)
+  77      +9            -716           -372 (78)
+  79      +163          -1133          -436 (80)
+Our own scores swung by 200-300 between consecutive moves (73 +166, 75 -130, 77 +9, 79 +163, 81 -35, 83 +262).
+Fairy-Stockfish's scores rose steadily from +125 at move 68 and matched Suisho5's direction.
+
+Network or search? (ourthink.txt, yo_ournet.jsonl)
+- Our engine, 16 threads, 60 s per position (about 2-3x the game's time): move 53 still S*3d at +122; move 73 still
+  2b4d+ at +80; move 79 still 4c5c at -139. Only at move 77 did it switch to Suisho5's 4d3d (at depth 16, -219).
+- YaneuraOu's search with our own network (nnue/default.bin = s48h4, FV_SCALE 16, 10 threads, 30 s): -23 at 53,
+  -431 at 67, -468 at 73. It picks Suisho5's move at 73 (3d3c+), 77 (4d3d) and 79 (4d3e). Its losses for our moves:
+  73 -189, 77 -230, 79 -196.
+- So our network evaluates these positions well enough, and a stronger search finds the right moves with it. Our
+  search does not. It is the same equal-network search gap that PLAN_S48 measured in fixed-node games (parity at
+  about 7.5x our nodes), now seen in a real game at equal threads, hash and similar nps.
+
+Other notes:
+- Move 95: the GUI recorded our last PV as N*7e (-957), but we played G*7e (engine debug line: score -518). The
+  final choice differed from the last reported PV (Lazy SMP vote or a later info line). The position was already
+  lost; not followed up.
+- Compared with the earlier game today (2026-11-29_mac_fairy_stockfish_even_win147.txt): that win was against FS
+  with no network and 1 thread. With its network and the same hardware, FS was stronger here.
